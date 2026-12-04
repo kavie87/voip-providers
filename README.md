@@ -2,7 +2,7 @@
 
 This adds a short provider dropdown to the Telephony page on a rooted Technicolor modem running [tch-gui-unhide](https://github.com/seud0nym/tch-gui-unhide).
 
-Open **Telephony**, then **Global**. The list shows the provider name. **Custom** leaves the name and registrar already on the modem alone. Choosing a provider fills those two fields. Save writes them.
+Open **Telephony**, then **Global**. The list shows the provider name. Choosing a provider fills in the name and registrar. **Custom** clears both. Save writes the change.
 
 Usernames and passwords stay on the Phone Numbers tab. This list only stores the display name and the SIP server.
 

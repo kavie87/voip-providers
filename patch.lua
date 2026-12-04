@@ -74,12 +74,16 @@ end
 
 voip_providers = load_voip_providers()
 
-local function current_registrar()
-  local got = proxy.get("uci.mmpbxrvsipnet.network.@sip_net.primary_registrar")
+local function current_sip_value(option)
+  local got = proxy.get("uci.mmpbxrvsipnet.network.@sip_net." .. option)
   if got and got[1] and got[1].value then
     return untaint(got[1].value)
   end
   return ""
+end
+
+local function current_registrar()
+  return current_sip_value("primary_registrar")
 end
 
 local function current_provider_id(reg)
@@ -119,6 +123,12 @@ local function apply_voip_provider()
   end
   local chosen = plain(args.voip_provider)
   if chosen == "" then
+    if current_sip_value("user_friendly_name") == "" and current_registrar() == "" then
+      return
+    end
+    proxy.set("uci.mmpbxrvsipnet.network.@sip_net.user_friendly_name", "")
+    proxy.set("uci.mmpbxrvsipnet.network.@sip_net.primary_registrar", "")
+    proxy.apply()
     return
   end
   local provider
@@ -163,7 +173,7 @@ local function voip_provider_html(selected)
     scripts[#scripts + 1] = '"' .. voip_js_escape(provider.id) .. '":["' .. voip_js_escape(provider.name) .. '","' .. voip_js_escape(provider.registrar) .. '"]'
   end
   local width = widest + 6
-  return '<div class="control-group"><label class="control-label">' .. T"VoIP Provider" .. ':</label><div class="controls"><select name="voip_provider" style="width:' .. width .. 'ch">' .. table.concat(options) .. '</select></div></div><script>(function(){var providers={' .. table.concat(scripts, ",") .. '};$(document).on("change","select[name=voip_provider]",function(){var choice=providers[$(this).val()];if(!choice)return;var row=$("#sipnet tbody tr").first();if(!row.length||row.hasClass("line-edit"))return;var cells=row.children("td");cells.eq(0).text(choice[0]);cells.eq(1).text(choice[1]);});})();</script>'
+  return '<div class="control-group"><label class="control-label">' .. T"VoIP Provider" .. ':</label><div class="controls"><select name="voip_provider" style="width:' .. width .. 'ch">' .. table.concat(options) .. '</select></div></div><script>(function(){var providers={' .. table.concat(scripts, ",") .. '};$(document).on("change","select[name=voip_provider]",function(){var row=$("#sipnet tbody tr").first();if(!row.length||row.hasClass("line-edit"))return;var cells=row.children("td");var choice=providers[$(this).val()];if(!choice){cells.eq(0).text("");cells.eq(1).text("");return;}cells.eq(0).text(choice[0]);cells.eq(1).text(choice[1]);});})();</script>'
 end
 -- voip-provider-dropdown-end
 ]=]

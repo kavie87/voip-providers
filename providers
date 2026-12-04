@@ -1,0 +1,22 @@
+# VoIP providers for the Telephony page.
+#
+# To add a provider, copy the block below, paste it at the bottom, and fill it in.
+#
+# name:
+# registrar:
+#
+# name is what the dropdown shows.
+# registrar is the SIP server, such as sip.example.com.au.
+# Leave a blank line between providers.
+
+name: Crazytel
+registrar: sip.crazytel.net.au
+
+name: Leaptel
+registrar: sip1.leaptel.com.au
+
+name: Mate
+registrar: sip.matenbn.com.au
+
+name: Superloop
+registrar: sip1.superloop.com

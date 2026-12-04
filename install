@@ -1,0 +1,54 @@
+#!/bin/sh
+# Install the VoIP provider dropdown on a rooted Technicolor modem.
+# Run as root. The modem needs internet access unless --from is used.
+set -eu
+
+FROM=""
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--from)
+			FROM="$2"
+			shift 2
+			;;
+		*)
+			echo "Unknown option: $1"
+			exit 1
+			;;
+	esac
+done
+
+BASE="${VOIP_PROVIDER_BASE:-https://raw.githubusercontent.com/kavie87/voip-providers/main}"
+
+if [ "$(id -u)" != 0 ]; then
+	echo "Run this as root on the modem."
+	exit 1
+fi
+
+if [ ! -f /www/docroot/modals/mmpbx-global-modal.lp ]; then
+	echo "The Telephony page is not on this modem. Install tch-gui-unhide first."
+	exit 1
+fi
+
+echo "Downloading the provider list"
+if [ -n "$FROM" ]; then
+	cp "$FROM/providers" /root/voip-providers
+	cp "$FROM/patch.lua" /tmp/voip-provider-patch.lua
+else
+	curl -skfL "$BASE/providers" -o /root/voip-providers
+	curl -skfL "$BASE/patch.lua" -o /tmp/voip-provider-patch.lua
+fi
+chmod 644 /root/voip-providers
+
+echo "Adding the dropdown to Telephony"
+lua /tmp/voip-provider-patch.lua
+rm -f /tmp/voip-provider-patch.lua
+
+cat > /root/tch-gui-unhide-xtra.voip-provider << EOF
+#!/bin/sh
+# Put the VoIP provider dropdown back after tch-gui-unhide rewrites Telephony.
+curl -skfL "$BASE/install" | sh
+echo " VoIP provider dropdown is installed."
+EOF
+chmod 755 /root/tch-gui-unhide-xtra.voip-provider
+
+echo "Done. Open Telephony, then Global, and choose a provider."

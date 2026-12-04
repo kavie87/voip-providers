@@ -43,6 +43,25 @@ echo "Adding the dropdown to Telephony"
 lua /tmp/voip-provider-patch.lua
 rm -f /tmp/voip-provider-patch.lua
 
+echo "Keeping the card open on the first edit"
+if [ -n "$FROM" ]; then
+	cp "$FROM/keep-open.js" /tmp/voip-provider-keep-open.js
+else
+	curl -skfL "$BASE/keep-open.js" -o /tmp/voip-provider-keep-open.js
+fi
+js=/www/docroot/js/tch-gui-unhide.js
+if [ -f "$js" ]; then
+	sed '/\/\/ voip-provider-keep-open-start/,/\/\/ voip-provider-keep-open-end/d' "$js" > "$js.tmp"
+	cat "$js.tmp" /tmp/voip-provider-keep-open.js > "$js"
+	rm -f "$js.tmp"
+fi
+rm -f /tmp/voip-provider-keep-open.js
+for page in /www/snippets/tabs-voice.lp /www/docroot/js/modal-busy.js; do
+	if [ -f "$page" ]; then
+		sed -i 's/busy_msg\[0\]\.scrollIntoView();//' "$page"
+	fi
+done
+
 cat > /root/tch-gui-unhide-xtra.voip-provider << EOF
 #!/bin/sh
 # Put the VoIP provider dropdown back after tch-gui-unhide rewrites Telephony.

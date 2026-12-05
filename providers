@@ -20,3 +20,6 @@ registrar: sip.matenbn.com.au
 
 name: Superloop
 registrar: sip1.superloop.com
+
+name: Maxo
+registrar: sip.maxo.com.au

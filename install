@@ -39,6 +39,18 @@ else
 fi
 chmod 644 /root/voip-providers
 
+# tch-gui-unhide registers every file in the modal directory. A backup left
+# there gets a UCI rule name containing dots, and that uci set fails.
+legacy=/www/docroot/modals/mmpbx-global-modal.lp.before-voip-providers
+kept=/root/mmpbx-global-modal.lp.before-voip-providers
+if [ -f "$legacy" ]; then
+	if [ ! -f "$kept" ]; then
+		mv "$legacy" "$kept"
+	else
+		rm -f "$legacy"
+	fi
+fi
+
 echo "Adding the dropdown to Telephony"
 lua /tmp/voip-provider-patch.lua
 rm -f /tmp/voip-provider-patch.lua

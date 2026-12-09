@@ -1,5 +1,7 @@
 local modal_path = "/www/docroot/modals/mmpbx-global-modal.lp"
 local providers_path = "/root/voip-providers"
+local backup_path = "/root/mmpbx-global-modal.lp.before-voip-providers"
+local legacy_backup = modal_path .. ".before-voip-providers"
 
 local snippet = [=[
 -- voip-provider-dropdown-start
@@ -297,6 +299,26 @@ local function count_providers()
   return count
 end
 
+local function retire_legacy_backup()
+  local legacy = io.open(legacy_backup, "rb")
+  if not legacy then
+    return
+  end
+  local body = legacy:read("*a")
+  legacy:close()
+  local kept = io.open(backup_path, "rb")
+  if kept then
+    kept:close()
+  else
+    local copy = assert(io.open(backup_path, "wb"))
+    copy:write(body)
+    copy:close()
+  end
+  os.remove(legacy_backup)
+end
+
+retire_legacy_backup()
+
 local original = read_file(modal_path)
 local lines = insert_dropdown(insert_snippet(drop_existing(split_lines(original))))
 local updated = table.concat(lines, "\n") .. "\n"
@@ -307,15 +329,14 @@ end
 
 local changed = updated ~= (original .. "\n") and updated ~= original
 if changed then
-  local backup = modal_path .. ".before-voip-providers"
-  local existing = io.open(backup, "rb")
+  local existing = io.open(backup_path, "rb")
   if existing then
     existing:close()
   else
     local source = assert(io.open(modal_path, "rb"))
     local body = source:read("*a")
     source:close()
-    local copy = assert(io.open(backup, "wb"))
+    local copy = assert(io.open(backup_path, "wb"))
     copy:write(body)
     copy:close()
   end

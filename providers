@@ -23,3 +23,12 @@ registrar: sip1.superloop.com
 
 name: Maxo
 registrar: sip.maxo.com.au
+
+name: Australian Phone Company
+registrar: sip.australianphone.com.au
+
+name: Vonex/MyNetPhone
+registrar: sip00.mynetfone.com.au
+
+name: Aussie Broadband
+registrar: aussiebb.nms1.voice.wide.net.au

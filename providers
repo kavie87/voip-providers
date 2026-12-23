@@ -1,13 +1,9 @@
 # VoIP providers for the Telephony page.
-#
-# To add a provider, copy the block below, paste it at the bottom, and fill it in.
-#
-# name:
-# registrar:
-#
-# name is what the dropdown shows.
-# registrar is the SIP server, such as sip.example.com.au.
-# Leave a blank line between providers.
+# name: dropdown label
+# registrar: SIP server hostname or IPv4 address
+# port: optional remote SIP port (default 5060; not the local port)
+# proxy: optional explicitly documented primary proxy (0.0.0.0 disables it)
+# Leave a blank line between providers. See PROVIDER-NOTES.md for limitations.
 
 name: 2talk Australia
 registrar: phone.2talk.com.au
@@ -17,36 +13,75 @@ registrar: nsip.aatroxcommunications.com.au
 
 name: Activ8me
 registrar: pbx.activ8me.net.au
+proxy: pbx.activ8me.net.au
 
 name: AGL Internet
 registrar: aussiebb.nms1.voice.wide.net.au
+proxy: aussiebb.nms1.voice.wide.net.au
 
 name: AlloyVoice
-registrar: Not publicly verified
+registrar: alloyvoice.com.au
+proxy: sbc01.alloyvoice.com.au
 
 name: Aussie Broadband
 registrar: aussiebb.nms1.voice.wide.net.au
+proxy: aussiebb.nms1.voice.wide.net.au
 
 name: Australian Phone Company
 registrar: sip.australianphone.com.au
 
+name: Beagle Telecom
+registrar: sip.beagle.com.au
+
 name: Bendigo Telco
 registrar: isip.ss.bendigotelco.net.au
+proxy: 0.0.0.0
+
+name: Bendigo Telco - BBT
+registrar: bendigobanktelco.com.au
+
+name: Bendigo Telco - Community Telco
+registrar: communitytelco.com.au
+
+name: Bendigo Telco - VIC West
+registrar: vicwest-communitytelco.com.au
 
 name: Breeze Connect
 registrar: voice.breezeconnect.com.au
 
-name: Comms Group
-registrar: Not publicly verified
+name: Commander Smart SIP
+registrar: sipconnect.commander.net.au
+
+name: Commander Smart SIP (15060)
+registrar: sipconnect.commander.net.au
+port: 15060
 
 name: Crazytel
 registrar: sip.crazytel.net.au
 
+name: Crazytel (25160)
+registrar: sip.crazytel.net.au
+port: 25160
+
 name: Crazytel Business
 registrar: sip.biz.crazytel.net.au
 
+name: Dodo (legacy)
+registrar: bwas01.voip.iprimus.net.au
+proxy: sbc01a.mel.voip.iprimus.net.au
+
+name: Engin (legacy)
+registrar: byo.engin.com.au
+
 name: Exetel
 registrar: sip1.exetel.com.au
+proxy: sip1.exetel.com.au
+
+name: FaktorTel (legacy)
+registrar: sip.faktortel.com.au
+
+name: FreeCall
+registrar: proxy.freecall.net.au
 
 name: iiNet ACT
 registrar: sip.act.iinet.net.au
@@ -75,8 +110,12 @@ registrar: sip.wa.iinet.net.au
 name: Internode
 registrar: sip.internode.on.net
 
+name: iPrimus (legacy)
+registrar: bwas01.voip.iprimus.net.au
+
 name: Leaptel
 registrar: sip1.leaptel.com.au
+proxy: sip1.leaptel.com.au
 
 name: MATE
 registrar: sip.matenbn.com.au
@@ -92,18 +131,54 @@ registrar: sip.mynet.au
 
 name: MyNetFone
 registrar: sip00.mynetfone.com.au
+proxy: sip00.mynetfone.com.au
+
+name: PennyTel (legacy)
+registrar: sip.pennytel.com
+
+name: Simtex (legacy)
+registrar: sip.simtex.com.au
 
 name: SIPcity
 registrar: call.sipcity.com.au
 
+name: SIPcity - 3CX
+registrar: sip.sipcity.com.au
+
 name: Siptalk
 registrar: sip08.siptalk.com.au
 
+name: Siptalk SIP01
+registrar: sip01.siptalk.com.au
+
+name: Siptalk SIP02
+registrar: sip02.siptalk.com.au
+
+name: Siptalk SIP03
+registrar: sip03.siptalk.com.au
+
+name: Siptalk SIP04
+registrar: sip04.siptalk.com.au
+
+name: Siptalk SIP05
+registrar: sip05.siptalk.com.au
+
+name: Siptalk SIP06
+registrar: sip06.siptalk.com.au
+
+name: Siptalk SIP07
+registrar: sip07.siptalk.com.au
+
+name: Siptalk SIP09
+registrar: sip09.siptalk.com.au
+
 name: Skymesh
 registrar: otw.skymesh.net.au
+proxy: otw.skymesh.net.au
 
 name: SpinTel
 registrar: 203.23.236.96
+proxy: 203.23.236.96
 
 name: Summit Internet Melbourne
 registrar: sbc1-mel.sipvoice.com.au
@@ -113,21 +188,111 @@ registrar: sbc1-syd.sipvoice.com.au
 
 name: Superloop
 registrar: sip1.superloop.com
+proxy: sip1.superloop.com
+
+name: Telnyx
+registrar: sip.telnyx.com
 
 name: Telxi
 registrar: sip.telxi.com
 
+name: TPG BizPhone SA (reported)
+registrar: trunk-sa.bizphone.aapt.com.au
+
 name: TPG BizPhone WA
 registrar: trunk-wa.bizphone.aapt.com.au
 
-name: VoIPline Telecom
-registrar: Account-specific; see customer portal
+name: TPG Legacy
+registrar: aphone.tpg.com.au
 
-name: Vonex
-registrar: Not publicly verified
+name: TPG Legacy Alternative
+registrar: aphone1.tpg.com.au
 
-name: Vonex/MyNetPhone
-registrar: sip00.mynetfone.com.au
+name: Vocus Hosted Voice (reported)
+registrar: sip.melbournetelecom.com.au
+
+name: VoIPline Telecom (7060)
+registrar: sipmreg.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom (7069)
+registrar: sipmreg.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM1 (7060)
+registrar: sipm1.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM1 (7069)
+registrar: sipm1.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM2 (7060)
+registrar: sipm2.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM2 (7069)
+registrar: sipm2.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM3 (7060)
+registrar: sipm3.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM3 (7069)
+registrar: sipm3.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM4 (7060)
+registrar: sipm4.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM4 (7069)
+registrar: sipm4.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM5 (7060)
+registrar: sipm5.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM5 (7069)
+registrar: sipm5.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM6 (7060)
+registrar: sipm6.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM6 (7069)
+registrar: sipm6.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM7 (7060)
+registrar: sipm7.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM7 (7069)
+registrar: sipm7.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM8 (7060)
+registrar: sipm8.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM8 (7069)
+registrar: sipm8.au.voipcloud.online
+port: 7069
+
+name: VoIPline Telecom SIPM9 (7060)
+registrar: sipm9.au.voipcloud.online
+port: 7060
+
+name: VoIPline Telecom SIPM9 (7069)
+registrar: sipm9.au.voipcloud.online
+port: 7069
+
+name: Vonex Migrated SIP Trunks
+registrar: sipconnect16.2sg.com.au
 
 name: Westnet ACT
 registrar: sip.act.westnet.com.au

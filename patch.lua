@@ -36,6 +36,15 @@ local function voip_slug(name, list)
   return candidate
 end
 
+local function valid_port(value)
+  if value == nil then return "5060" end
+  local number = tonumber(value)
+  if not value:match("^%d+$") or not number or number < 1 or number > 65535 then
+    return nil
+  end
+  return tostring(number)
+end
+
 local function load_voip_providers()
   local list = {}
   local file = io.open("/root/voip-providers", "r")
@@ -44,17 +53,20 @@ local function load_voip_providers()
   end
   local current = {}
   local function push()
-    if current.name and current.name ~= "" and current.registrar and current.registrar ~= "" then
+    local port = valid_port(current.port)
+    if current.name and current.name ~= "" and current.registrar and current.registrar:match("^[%w%.%-]+$") and port and (not current.proxy or current.proxy:match("^[%w%.%-]+$")) then
       list[#list + 1] = {
         id = voip_slug(current.name, list),
         name = current.name,
         registrar = current.registrar,
+        port = port,
+        proxy = current.proxy,
       }
     end
     current = {}
   end
   for line in file:lines() do
-    if line:match("^%s*#") then
+    if line:match("^%s*#") or line:match("^%s*$") then
       -- A comment is not a provider.
       push()
     else
@@ -66,6 +78,10 @@ local function load_voip_providers()
         current.name = value
       elseif key == "registrar" then
         current.registrar = value
+      elseif key == "port" then
+        current.port = value
+      elseif key == "proxy" then
+        current.proxy = value
       end
     end
   end
@@ -89,8 +105,10 @@ local function current_registrar()
 end
 
 local function current_provider_id(reg)
+  local name = current_sip_value("user_friendly_name")
+  local port = current_sip_value("primary_registrar_port")
   for _, provider in ipairs(voip_providers) do
-    if reg == provider.registrar then
+    if reg == provider.registrar and port == provider.port and name == provider.name then
       return provider.id
     end
   end
@@ -125,7 +143,7 @@ local function apply_voip_provider()
   end
   local chosen = plain(args.voip_provider)
   if chosen == "" then
-    if current_sip_value("user_friendly_name") == "" and current_registrar() == "" then
+    if current_provider_id(current_registrar()) == "" then
       return
     end
     proxy.set("uci.mmpbxrvsipnet.network.@sip_net.user_friendly_name", "")
@@ -140,11 +158,24 @@ local function apply_voip_provider()
       break
     end
   end
-  if not provider or current_registrar() == provider.registrar then
+  if not provider or current_provider_id(current_registrar()) == provider.id then
     return
   end
-  proxy.set("uci.mmpbxrvsipnet.network.@sip_net.user_friendly_name", provider.name)
-  proxy.set("uci.mmpbxrvsipnet.network.@sip_net.primary_registrar", provider.registrar)
+  local base = "uci.mmpbxrvsipnet.network.@sip_net."
+  proxy.set(base .. "user_friendly_name", provider.name)
+  proxy.set(base .. "primary_registrar", provider.registrar)
+  for _, option in ipairs({"primary_registrar_port", "secondary_registrar_port", "primary_proxy_port", "secondary_proxy_port"}) do
+    proxy.set(base .. option, provider.port)
+  end
+  if provider.proxy then
+    proxy.set(base .. "primary_proxy", provider.proxy)
+  end
+  -- The subscription notifier is firmware-dependent. Only write if the mapping exists.
+  local notifier_path = "uci.mmpbxrvsipnet.subscribe_notifier.@subscribe_notifier_0.notifier_port"
+  local readable, notifier = pcall(proxy.get, notifier_path)
+  if readable and notifier and notifier[1] and notifier[1].value ~= nil then
+    proxy.set(notifier_path, provider.port)
+  end
   proxy.set("uci.wansensing.global.voiceonfailover", "1")
   local ok = proxy.apply()
   if ok then
@@ -172,10 +203,10 @@ local function voip_provider_html(selected)
       options[#options + 1] = " selected"
     end
     options[#options + 1] = ">" .. voip_html_escape(provider.name) .. "</option>"
-    scripts[#scripts + 1] = '"' .. voip_js_escape(provider.id) .. '":["' .. voip_js_escape(provider.name) .. '","' .. voip_js_escape(provider.registrar) .. '"]'
+    scripts[#scripts + 1] = '"' .. voip_js_escape(provider.id) .. '":["' .. voip_js_escape(provider.name) .. '","' .. voip_js_escape(provider.registrar) .. '","' .. voip_js_escape(provider.port) .. '","' .. voip_js_escape(provider.proxy or "") .. '"]'
   end
   local width = widest + 6
-  return '<div class="control-group"><label class="control-label">' .. T"VoIP Provider" .. ':</label><div class="controls"><select name="voip_provider" style="width:' .. width .. 'ch">' .. table.concat(options) .. '</select></div></div><script>(function(){var providers={' .. table.concat(scripts, ",") .. '};$(document).on("change","select[name=voip_provider]",function(){var row=$("#sipnet tbody tr").first();if(!row.length||row.hasClass("line-edit"))return;var cells=row.children("td");var choice=providers[$(this).val()];if(!choice){cells.eq(0).text("");cells.eq(1).text("");return;}cells.eq(0).text(choice[0]);cells.eq(1).text(choice[1]);});})();</script>'
+  return '<div class="control-group"><label class="control-label">' .. T"VoIP Provider" .. ':</label><div class="controls"><select name="voip_provider" style="width:' .. width .. 'ch">' .. table.concat(options) .. '</select></div></div><script>(function(){var providers={' .. table.concat(scripts, ",") .. '};$(document).on("change","select[name=voip_provider]",function(){var row=$("#sipnet tbody tr").first();if(!row.length||row.hasClass("line-edit"))return;var cells=row.children("td");var choice=providers[$(this).val()];if(!choice){cells.eq(0).text("");cells.eq(1).text("");return;}cells.eq(0).text(choice[0]);cells.eq(1).text(choice[1]);cells.eq(4).text(choice[2]);cells.eq(6).text(choice[2]);if(choice[3])cells.eq(5).text(choice[3]);});})();</script>'
 end
 -- voip-provider-dropdown-end
 ]=]

@@ -9,26 +9,146 @@
 # registrar is the SIP server, such as sip.example.com.au.
 # Leave a blank line between providers.
 
-name: Crazytel
-registrar: sip.crazytel.net.au
+name: 2talk Australia
+registrar: phone.2talk.com.au
 
-name: Leaptel
-registrar: sip1.leaptel.com.au
+name: Aatrox Communications
+registrar: nsip.aatroxcommunications.com.au
 
-name: Mate
-registrar: sip.matenbn.com.au
+name: Activ8me
+registrar: pbx.activ8me.net.au
 
-name: Superloop
-registrar: sip1.superloop.com
+name: AGL Internet
+registrar: aussiebb.nms1.voice.wide.net.au
 
-name: Maxo
-registrar: sip.maxo.com.au
+name: AlloyVoice
+registrar: Not publicly verified
+
+name: Aussie Broadband
+registrar: aussiebb.nms1.voice.wide.net.au
 
 name: Australian Phone Company
 registrar: sip.australianphone.com.au
 
+name: Bendigo Telco
+registrar: isip.ss.bendigotelco.net.au
+
+name: Breeze Connect
+registrar: voice.breezeconnect.com.au
+
+name: Comms Group
+registrar: Not publicly verified
+
+name: Crazytel
+registrar: sip.crazytel.net.au
+
+name: Crazytel Business
+registrar: sip.biz.crazytel.net.au
+
+name: Exetel
+registrar: sip1.exetel.com.au
+
+name: iiNet ACT
+registrar: sip.act.iinet.net.au
+
+name: iiNet NSW
+registrar: sip.nsw.iinet.net.au
+
+name: iiNet NT
+registrar: sip.nt.iinet.net.au
+
+name: iiNet QLD
+registrar: sip.qld.iinet.net.au
+
+name: iiNet SA
+registrar: sip.sa.iinet.net.au
+
+name: iiNet TAS
+registrar: sip.tas.iinet.net.au
+
+name: iiNet VIC
+registrar: sip.vic.iinet.net.au
+
+name: iiNet WA
+registrar: sip.wa.iinet.net.au
+
+name: Internode
+registrar: sip.internode.on.net
+
+name: Leaptel
+registrar: sip1.leaptel.com.au
+
+name: MATE
+registrar: sip.matenbn.com.au
+
+name: Maxo
+registrar: sip.maxo.com.au
+
+name: Maxo Hosted PBX
+registrar: pbx.maxo.com.au
+
+name: MyNet
+registrar: sip.mynet.au
+
+name: MyNetFone
+registrar: sip00.mynetfone.com.au
+
+name: SIPcity
+registrar: call.sipcity.com.au
+
+name: Siptalk
+registrar: sip08.siptalk.com.au
+
+name: Skymesh
+registrar: otw.skymesh.net.au
+
+name: SpinTel
+registrar: 203.23.236.96
+
+name: Summit Internet Melbourne
+registrar: sbc1-mel.sipvoice.com.au
+
+name: Summit Internet Sydney
+registrar: sbc1-syd.sipvoice.com.au
+
+name: Superloop
+registrar: sip1.superloop.com
+
+name: Telxi
+registrar: sip.telxi.com
+
+name: TPG BizPhone WA
+registrar: trunk-wa.bizphone.aapt.com.au
+
+name: VoIPline Telecom
+registrar: Account-specific; see customer portal
+
+name: Vonex
+registrar: Not publicly verified
+
 name: Vonex/MyNetPhone
 registrar: sip00.mynetfone.com.au
 
-name: Aussie Broadband
-registrar: aussiebb.nms1.voice.wide.net.au
+name: Westnet ACT
+registrar: sip.act.westnet.com.au
+
+name: Westnet NSW
+registrar: sip.nsw.westnet.com.au
+
+name: Westnet NT
+registrar: sip.nt.westnet.com.au
+
+name: Westnet QLD
+registrar: sip.qld.westnet.com.au
+
+name: Westnet SA
+registrar: sip.sa.westnet.com.au
+
+name: Westnet TAS
+registrar: sip.tas.westnet.com.au
+
+name: Westnet VIC
+registrar: sip.vic.westnet.com.au
+
+name: Westnet WA
+registrar: sip.wa.westnet.com.au
